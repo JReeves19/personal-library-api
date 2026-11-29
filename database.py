@@ -11,12 +11,13 @@ class Book(Base):
     title = Column(String)
     author = Column(String)
     year = Column(Integer)
+    cover_url = Column(String, nullable=True)
 
 Base.metadata.create_all(engine)
 
 def get_db():
-    db = sessionmaker(bind=engine)
+    db = sessionmaker(bind=engine)()
     try:
         yield db
     finally:
-        db.close_all()
+        db.close()

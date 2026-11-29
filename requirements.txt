@@ -6,3 +6,4 @@ google-cloud-storage==2.18.2
 boto3==1.35.24
 typer==0.12.5
 requests==2.32.3
+pydantic

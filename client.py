@@ -12,9 +12,22 @@ def create_book(title: str, author: str, year: int):
     typer.echo(json.dumps(response.json(), indent=2))
 
 @app.command()
-def get_books():
+def get_books(skip: int = typer.Option(0, help="Number of books to skip"),
+              limit: int = typer.Option(2, help="Maximum number of books to return")):
     """Retrieve all books in the library."""
-    response = requests.get(f"{API_URL}/books/")
+    response = requests.get(f"{API_URL}/books/", params={"skip": skip, "limit": limit})
+    typer.echo(json.dumps(response.json(), indent=2))
+
+@app.command()
+def get_books_by_author(author: str):
+    """Get books in the library by author."""
+    response = requests.get(f"{API_URL}/books/author/{author}")
+    typer.echo(json.dumps(response.json(), indent=2))
+
+@app.command()
+def get_books_year_filter(start_date: int, end_date: int):
+    """Get books in the library by year range."""
+    response = requests.get(f"{API_URL}/books/year/{start_date}/{end_date}")
     typer.echo(json.dumps(response.json(), indent=2))
 
 @app.command()
