@@ -21,3 +21,4 @@ A REST API for managing a personal library using FastAPI and SQLite, with a Type
 - `python client.py get-book --book-id 1`
 - `python client.py update-book --book-id 1 --title "New Title" --author "New Author" --year 2021`
 - `python client.py delete-book --book-id 1`
+# personal-library-api
